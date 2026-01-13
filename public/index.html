@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>矢量临摹中转站</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+
+    <header class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">PNG / JPG → SVG / AI</p>
+        <h1>矢量临摹中转站</h1>
+        <p class="sub">
+          结构一致 + 视觉一致，输出可编辑 SVG / AI。严格遵守 0.6pt 线宽、9pt 字号、pattern 纹理。
+        </p>
+        <div class="pill-row">
+          <span>画板最大宽度 80mm</span>
+          <span>坐标单位 pt</span>
+          <span>元素不编组</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-title">
+          <h2>中转站设置</h2>
+          <span class="tag">API</span>
+        </div>
+
+        <label>
+          API 地址
+          <input id="apiBase" type="text" placeholder="https://your-gateway.example.com" />
+        </label>
+
+        <label>
+          API 密钥
+          <input id="apiKey" type="password" placeholder="已保存则可留空" />
+          <small id="apiKeyHint"></small>
+        </label>
+
+        <label>
+          提取模型
+          <input id="extractModel" type="text" placeholder="model-for-extraction" />
+        </label>
+
+        <label>
+          添加模型（可选）
+          <input id="augmentModel" type="text" placeholder="model-for-augmentation" />
+        </label>
+
+        <div class="btn-row">
+          <button id="saveSettings" class="primary">保存设置</button>
+          <button id="testModels" class="ghost">模型可用性测试</button>
+        </div>
+
+        <div id="settingsStatus" class="status"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>图片转换</h2>
+          <span class="tag">Convert</span>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          <input id="imageInput" type="file" accept="image/png, image/jpeg" />
+          <div class="drop-content">
+            <strong>拖拽图片到此处</strong>
+            <span>或点击选择 PNG / JPG</span>
+          </div>
+        </div>
+
+        <div class="preview-row">
+          <img id="imagePreview" alt="预览" />
+          <div class="meta">
+            <p id="fileName">未选择图片</p>
+            <button id="convertBtn" class="primary">开始转换</button>
+          </div>
+        </div>
+
+        <div id="convertStatus" class="status"></div>
+
+        <div class="output">
+          <div class="output-head">
+            <h3>SVG 预览</h3>
+            <div class="btn-row">
+              <a id="downloadSvg" class="ghost" download="output.svg">下载 SVG</a>
+              <a id="downloadIr" class="ghost" download="ir.json">下载 IR JSON</a>
+            </div>
+          </div>
+          <div id="svgPreview" class="svg-preview"></div>
+        </div>
+
+        <div class="log">
+          <h4>日志 / 警告</h4>
+          <pre id="logContent">暂无</pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
